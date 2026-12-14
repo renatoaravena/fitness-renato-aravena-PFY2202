@@ -3,7 +3,8 @@
 Aplicación web para seguir entrenamientos. El usuario ve la lista de entrenamientos disponibles, revisa el detalle de cada uno (ejercicios, series, repeticiones y calorías) y arma su propio plan, marcando los entrenamientos que ya completó.
 
 - **Autor:** Renato Aravena
-- **Repositorio:** `fitness-renato-aravena-PFY2202`
+- **Repositorio:** <https://github.com/renatoaravena/fitness-renato-aravena-PFY2202>
+- **Sitio publicado (GitHub Pages):** <https://renatoaravena.github.io/fitness-renato-aravena-PFY2202/>
 
 ## Tecnologías
 
@@ -34,8 +35,10 @@ Abrir <http://localhost:5173>. No se necesita un servidor aparte: MSW responde l
 
 | Comando | Qué hace |
 | --- | --- |
-| `npm run dev` | Inicia la app en modo desarrollo |
+| `npm run dev` o `npm start` | Inicia la app en modo desarrollo |
 | `npm run build` | Genera la versión de producción en `dist/` |
+| `npm run preview` | Sirve la versión de producción para revisarla localmente |
+| `npm run deploy` | Genera el build y lo publica en la rama `gh-pages` |
 | `npm test` | Ejecuta las pruebas con Jest |
 | `npm run test:coverage` | Ejecuta las pruebas y muestra el reporte de cobertura |
 | `npm run lint` | Revisa el código con ESLint |
@@ -44,6 +47,20 @@ Abrir <http://localhost:5173>. No se necesita un servidor aparte: MSW responde l
 | `npm run e2e` | Levanta la app y ejecuta las pruebas E2E de Cypress en consola |
 
 Si Cypress avisa que no encuentra su ejecutable, se instala con `npx cypress install`.
+
+### Publicar en GitHub Pages
+
+```bash
+npm run deploy
+```
+
+El comando compila el proyecto y sube la carpeta `dist` a la rama `gh-pages` del repositorio. La primera vez hay que ir en GitHub a **Settings → Pages** y en "Source" elegir la rama `gh-pages` (carpeta `/root`). Después de un par de minutos el sitio queda en la URL indicada arriba.
+
+Tres ajustes permiten que la app funcione dentro de la subcarpeta `/fitness-renato-aravena-PFY2202/` de GitHub Pages:
+
+- `base: './'` en `vite.config.js`: los archivos del build se cargan con rutas relativas.
+- `HashRouter`: las rutas usan `#` (por ejemplo `#/entrenamientos/2`). GitHub Pages solo entrega `index.html` en la raíz, así que sin el `#` recargar una página interna daría error 404.
+- En `main.jsx` el service worker de MSW se busca en `import.meta.env.BASE_URL`, para que también lo encuentre dentro de la subcarpeta. Así el backend mock funciona igual en el sitio publicado.
 
 ## Estructura del proyecto
 
@@ -79,9 +96,11 @@ Cada archivo de prueba (`*.test.js` / `*.test.jsx`) está junto al archivo que p
 
 - `ApolloProvider`: entrega el cliente GraphQL para usar `useQuery`.
 - `PlanProvider`: comparte el plan del usuario con todas las páginas.
-- `BrowserRouter`: maneja las rutas.
+- `HashRouter`: maneja las rutas.
 
 ### Rutas
+
+En el navegador cada ruta va después del `#`, por ejemplo `http://localhost:5173/#/mi-plan`.
 
 | Ruta | Página |
 | --- | --- |
@@ -202,3 +221,10 @@ npm run cypress:open   # terminal 2 → E2E Testing → elegir navegador → fit
 ```
 
 O todo en un comando, sin abrir ventanas: `npm run e2e`.
+
+Las mismas pruebas se pueden correr contra la versión de producción servida en la subcarpeta de GitHub Pages:
+
+```bash
+npm run build
+npx start-server-and-test "vite preview --base /fitness-renato-aravena-PFY2202/ --port 4173" http://localhost:4173/fitness-renato-aravena-PFY2202/ "cypress run --config baseUrl=http://localhost:4173/fitness-renato-aravena-PFY2202"
+```

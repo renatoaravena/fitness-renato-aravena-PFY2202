@@ -10,7 +10,7 @@ describe('Fitness Renato - Pruebas E2E', () => {
 
     cy.contains('Ver entrenamientos').click();
 
-    cy.url().should('include', '/entrenamientos');
+    cy.url().should('include', '#/entrenamientos');
     cy.contains('h1', 'Entrenamientos').should('be.visible');
     cy.get('[data-testid="entrenamiento-card"]').should('have.length', 6);
   });
@@ -43,7 +43,7 @@ describe('Fitness Renato - Pruebas E2E', () => {
   });
 
   it('agrega un entrenamiento al plan y lo marca como completado', () => {
-    cy.visit('/entrenamientos/3');
+    cy.visit('/#/entrenamientos/3');
     cy.contains('button', 'Agregar a mi plan').click();
     cy.contains('button', 'Quitar de mi plan');
     cy.get('nav').contains('Mi plan (1)').click();
@@ -59,7 +59,7 @@ describe('Fitness Renato - Pruebas E2E', () => {
   });
 
   it('muestra un error cuando el entrenamiento no existe', () => {
-    cy.visit('/entrenamientos/999');
+    cy.visit('/#/entrenamientos/999');
 
     cy.get('[role="alert"]').should('contain', 'El entrenamiento no existe.');
   });
