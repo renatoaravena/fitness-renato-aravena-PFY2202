@@ -92,7 +92,7 @@ Cada archivo de prueba (`*.test.js` / `*.test.jsx`) está junto al archivo que p
 
 ### Arranque
 
-`main.jsx` inicia primero el service worker de MSW y, cuando está listo, renderiza la app. Así la primera petición ya es respondida por el mock. La app queda envuelta en tres proveedores:
+`main.jsx` inicia primero el service worker de MSW y, cuando está listo, renderiza la app. Así la primera petición ya es respondida por el mock. Si el navegador no permite iniciar el mock, el error queda en la consola y la app se muestra igual, con los mensajes de error en cada página en vez de una pantalla en blanco. La app queda envuelta en tres proveedores:
 
 - `ApolloProvider`: entrega el cliente GraphQL para usar `useQuery`.
 - `PlanProvider`: comparte el plan del usuario con todas las páginas.
