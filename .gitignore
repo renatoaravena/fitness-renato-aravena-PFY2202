@@ -1,0 +1,15 @@
+# dependencias
+/node_modules
+
+# build
+/dist
+
+# pruebas
+/coverage
+/cypress/screenshots
+/cypress/videos
+
+# varios
+.DS_Store
+.env.local
+npm-debug.log*
